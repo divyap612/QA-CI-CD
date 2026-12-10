@@ -1,6 +1,8 @@
+```groovy
 pipeline {
-
-    agent any
+    agent {
+        label 'k8 agent'
+    }
 
     environment {
         DOCKER_IMAGE = 'diyanshi/qa-session'
@@ -8,7 +10,6 @@ pipeline {
     }
 
     stages {
-
         stage('Git Checkout') {
             steps {
                 git branch: 'main',
@@ -36,26 +37,23 @@ pipeline {
                 ]) {
                     sh '''
                         echo "$DOCKER_PASS" | docker login \
-                        -u "$DOCKER_USER" --password-stdin
-
+                            -u "$DOCKER_USER" --password-stdin
                         docker push ${DOCKER_IMAGE}:${BUILD_NUMBER}
                         docker push ${DOCKER_IMAGE}:latest
-
                         docker logout
                     '''
                 }
             }
         }
-                   stage('Deploy to Kubernetes') {
-                       steps {
-                             sh '''
-            kubectl set image deployment/qa-deployment \
-            qa-container=${DOCKER_IMAGE}:${BUILD_NUMBER}
 
-            kubectl rollout status deployment/qa-deployment
-        '''
-    }
-}            }
+        stage('Deploy to Kubernetes') {
+            steps {
+                sh '''
+                    kubectl set image deployment/qa-deployment \
+                        qa-container=${DOCKER_IMAGE}:${BUILD_NUMBER}
+                    kubectl rollout status deployment/qa-deployment
+                '''
+            }
         }
 
         stage('Verify Deployment') {
@@ -73,9 +71,9 @@ pipeline {
         success {
             echo 'QA application deployed successfully!'
         }
-
         failure {
             echo 'QA application deployment failed!'
         }
     }
 }
+```
