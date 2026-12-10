@@ -50,8 +50,7 @@ pipeline {
         sh '''
             kubectl apply -f deployment.yaml
 
-            kubectl set image deployment/qa-deployment \
-                qa-container=${DOCKER_IMAGE}:${BUILD_NUMBER}
+            kubectl set image deployment/qa-deployment qa-container=${DOCKER_IMAGE}:${BUILD_NUMBER}
 
             kubectl rollout status deployment/qa-deployment
         '''
