@@ -1,4 +1,3 @@
-```groovy
 pipeline {
     agent {
         label 'k8 agent'
@@ -76,4 +75,3 @@ pipeline {
         }
     }
 }
-```
