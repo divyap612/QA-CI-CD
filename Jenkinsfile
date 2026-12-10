@@ -5,7 +5,7 @@ pipeline {
 
     environment {
         DOCKER_IMAGE = 'diyanshi/qa-session'
-        DOCKER_CREDENTIALS = 'dockerhub-creds'
+        DOCKER_CREDENTIALS = 'dockerhub credentials'
     }
 
     stages {
