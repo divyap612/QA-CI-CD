@@ -1,6 +1,6 @@
 pipeline {
     agent {
-        label 'k8 agent'
+        label 'k8 agent 2'
     }
 
     environment {
