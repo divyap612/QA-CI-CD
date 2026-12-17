@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: "{{ include "qa-session.fullname" . }}-test-connection"
+  labels:
+    {{- include "qa-session.labels" . | nindent 4 }}
+  annotations:
+    "helm.sh/hook": test
+spec:
+  containers:
+    - name: wget
+      image: busybox
+      command: ['wget']
+      args: ['{{ include "qa-session.fullname" . }}:{{ .Values.service.port }}']
+  restartPolicy: Never
